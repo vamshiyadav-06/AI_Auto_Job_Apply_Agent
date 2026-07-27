@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Environment
+.env
+
+# Browser profile
+job_apply_ai/linkedin_profile/
+
+# Playwright
+playwright/.cache/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
