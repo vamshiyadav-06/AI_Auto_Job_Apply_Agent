@@ -1,0 +1,48 @@
+{
+    "name": "Budida Vamshi",
+
+    "email": "vanshiyadav245@gmail.com",
+
+    "phone": "+918074720619",
+
+    "location": "Hyderabad",
+
+    "experience": "Fresher",
+
+    "job_roles": [
+        "Software Engineer",
+        "Python Developer",
+        "AI Engineer",
+        "Generative AI Engineer",
+        "LLM Engineer",
+        "Backend Developer"
+    ],
+
+    "skills": [
+        "Python",
+        "SQL",
+        "LangChain",
+        "LangGraph",
+        "FAISS",
+        "Streamlit",
+        "LLMs",
+        "Prompt Engineering",
+        "MySQL",
+        "Git",
+        "GitHub",
+        "Power BI",
+        "Pandas",
+        "NumPy"
+    ],
+
+    "preferred_locations": [
+        "Hyderabad",
+        "Bangalore",
+        "Pune",
+        "Gurgaon"
+    ],
+
+    "min_match_score": 70,
+
+    "resume_path": "resume.pdf"
+}
