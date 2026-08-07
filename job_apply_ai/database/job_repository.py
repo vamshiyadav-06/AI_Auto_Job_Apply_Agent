@@ -25,9 +25,18 @@ def _ensure_schema(conn):
 
         score REAL DEFAULT 0,
 
-        applied INTEGER DEFAULT 0
+        applied INTEGER DEFAULT 0,
+
+        source TEXT DEFAULT 'Naukri',
+
+        posted_at TEXT
     )
     """)
+    columns = {row[1] for row in conn.execute("PRAGMA table_info(jobs)")}
+    if "source" not in columns:
+        conn.execute("ALTER TABLE jobs ADD COLUMN source TEXT DEFAULT 'LinkedIn'")
+    if "posted_at" not in columns:
+        conn.execute("ALTER TABLE jobs ADD COLUMN posted_at TEXT")
     conn.commit()
 
 
@@ -49,7 +58,10 @@ def create_table():
 def save_job(
     title,
     company,
-    url
+    url,
+    source="Naukri",
+    posted_at=None,
+    description=None,
 ):
 
     conn = get_connection()
@@ -60,9 +72,15 @@ def save_job(
     INSERT OR IGNORE INTO jobs(
         title,
         company,
-        url
+        url,
+        source,
+        posted_at,
+        description
     )
     VALUES(
+        ?,
+        ?,
+        ?,
         ?,
         ?,
         ?
@@ -71,7 +89,10 @@ def save_job(
     (
         title,
         company,
-        url
+        url,
+        source,
+        posted_at,
+        description
     ))
 
     conn.commit()
@@ -93,7 +114,9 @@ def get_all_jobs():
     description,
     skills,
     score,
-    applied
+    applied,
+    source,
+    posted_at
     FROM jobs
     """)
 

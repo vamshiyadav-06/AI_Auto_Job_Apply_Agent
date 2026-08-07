@@ -1,4 +1,4 @@
-from jobs.linkedin import (
+from jobs.naukri import (
     search_jobs
 )
 
@@ -14,10 +14,10 @@ from jobs.rank_jobs import (
 def run():
 
     print(
-        "\nSTEP 1: SCRAPING JOBS\n"
+        "\nSTEP 1: COLLECTING RECENT NAUKRI JOBS\n"
     )
 
-    search_jobs()
+    search_jobs("Python Developer", "Hyderabad")
 
     print(
         "\nSTEP 2: CACHING DESCRIPTIONS\n"
