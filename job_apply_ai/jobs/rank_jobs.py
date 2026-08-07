@@ -13,11 +13,10 @@ from database.job_repository import (
 )
 
 
-def rank_jobs():
+def rank_jobs(resume_text=None):
 
-    resume_text = extract_resume_text(
-        "resume.pdf"
-    )
+    if resume_text is None:
+        resume_text = extract_resume_text("resume.pdf")
 
     resume_skills = extract_skills(
         resume_text
@@ -64,21 +63,7 @@ def rank_jobs():
         reverse=True
     )
 
-    print(
-        "\n===== TOP JOBS =====\n"
-    )
-
-    for (
-        score,
-        title,
-        company
-    ) in results[:20]:
-
-        print(
-            f"{score}% | "
-            f"{title} | "
-            f"{company}"
-        )
+    return results
 
 
 if __name__ == "__main__":

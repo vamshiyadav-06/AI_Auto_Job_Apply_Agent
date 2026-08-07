@@ -1,9 +1,11 @@
 import pdfplumber
 
-def extract_resume_text(pdf_path):
+
+def extract_resume_text(pdf_source):
+    """Return text from a PDF path or an uploaded file-like object."""
     text = ""
 
-    with pdfplumber.open(pdf_path) as pdf:
+    with pdfplumber.open(pdf_source) as pdf:
         for page in pdf.pages:
             page_text = page.extract_text()
 
