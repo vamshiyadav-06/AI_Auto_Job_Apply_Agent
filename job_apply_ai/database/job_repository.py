@@ -1,21 +1,14 @@
 import sqlite3
+from pathlib import Path
 
 
-DB_PATH = "database/jobs.db"
+# Resolve from this module instead of the process working directory. Streamlit
+# Cloud starts the app from the repository root, not from ``job_apply_ai``.
+DB_PATH = Path(__file__).resolve().parent / "jobs.db"
 
 
-def get_connection():
-
-    return sqlite3.connect(DB_PATH)
-
-
-def create_table():
-
-    conn = get_connection()
-
-    cursor = conn.cursor()
-
-    cursor.execute("""
+def _ensure_schema(conn):
+    conn.execute("""
     CREATE TABLE IF NOT EXISTS jobs(
 
         id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -35,8 +28,21 @@ def create_table():
         applied INTEGER DEFAULT 0
     )
     """)
-
     conn.commit()
+
+
+def get_connection():
+
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(DB_PATH)
+    _ensure_schema(conn)
+    return conn
+
+
+def create_table():
+
+    conn = get_connection()
+
     conn.close()
 
 
